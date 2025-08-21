@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adopting DevSecOps: Secure CI/CD Guide | Cyoptmic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            color: #e2e8f0;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(100, 116, 139, 0.2);
+        }
+        .mono {
+            font-family: 'Fira Mono', monospace;
+        }
+        ::selection {
+            background: #38bdf8;
+            color: #fff;
+        }
+        .scrollbar::-webkit-scrollbar {
+            width: 8px;
+            background: #1e293b;
+        }
+        .scrollbar::-webkit-scrollbar-thumb {
+            background: #64748b;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="antialiased scrollbar">
+
+    <!-- Sticky Navbar -->
+    <nav class="fixed top-0 left-0 w-full z-50 bg-slate-900/80 backdrop-blur border-b border-slate-800">
+        <div class="container mx-auto flex items-center justify-between px-4 py-3">
+            <span class="font-bold text-xl text-cyan-400 tracking-wider">Cyoptmic</span>
+            <ul class="flex gap-6 text-slate-300 text-sm font-medium">
+                <li><a href="#problem" class="hover:text-cyan-400 transition">Problem</a></li>
+                <li><a href="#solution" class="hover:text-cyan-400 transition">DevSecOps</a></li>
+                <li><a href="#benefits" class="hover:text-cyan-400 transition">Benefits</a></li>
+                <li><a href="#how-it-works" class="hover:text-cyan-400 transition">How It Works</a></li>
+                <li><a href="#concerns" class="hover:text-cyan-400 transition">Concerns</a></li>
+                <li><a href="#path-forward" class="hover:text-cyan-400 transition">Path Forward</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="relative bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 text-white text-center py-28 mb-12 mt-14 shadow-lg">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyan-500/10 via-transparent to-transparent pointer-events-none"></div>
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-3 tracking-tight">Adopting <span class="text-cyan-400">DevSecOps</span></h1>
+        <p class="text-xl md:text-2xl text-slate-300 mb-2">Integrating Security into CI/CD for Trusted Delivery</p>
+        <span class="inline-block px-4 py-1 rounded-full bg-cyan-900/40 text-cyan-300 mono text-xs tracking-widest">by Wonder Olabisi</span>
+    </header>
+
+    <main class="container mx-auto px-4 py-8">
+
+        <!-- Section 1: The Problem -->
+        <section id="problem" class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-300">What Are We Solving? <span class="mono">The Old Way</span></h2>
+            <p class="text-lg text-center text-slate-400 mb-12 max-w-2xl mx-auto">Let's be honest, this process is slow, risky, and not much fun. Here are the pain points we've all experienced.</p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="glass p-6 rounded-xl shadow-lg border border-cyan-700/20 hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold mb-2 text-red-400">❌ "Integration Hell"</h3>
+                    <p class="text-slate-300">Nightmare merges, complex conflicts, and bugs from months of diverged work.</p>
+                </div>
+                <div class="glass p-6 rounded-xl shadow-lg border border-cyan-700/20 hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold mb-2 text-red-400">❌ "It Works on My Machine"</h3>
+                    <p class="text-slate-300">Inconsistent environments cause bugs that are hard to trace and fix.</p>
+                </div>
+                <div class="glass p-6 rounded-xl shadow-lg border border-cyan-700/20 hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold mb-2 text-red-400">❌ Manual Mayhem</h3>
+                    <p class="text-slate-300">Long, error-prone manual deployments are a recipe for disaster.</p>
+                </div>
+                <div class="glass p-6 rounded-xl shadow-lg border border-cyan-700/20 hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold mb-2 text-red-400">❌ Fear of Deployment</h3>
+                    <p class="text-slate-300">Releases are stressful, big-bang events that cause burnout.</p>
+                </div>
+                <div class="glass p-6 rounded-xl shadow-lg border border-cyan-700/20 hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold mb-2 text-red-400">❌ Slow Feedback</h3>
+                    <p class="text-slate-300">Weeks or months to find out if a change broke something.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: The Solution -->
+        <section id="solution" class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-300">What is <span class="mono">DevSecOps</span>?</h2>
+            <p class="text-lg text-center text-slate-400 mb-12 max-w-2xl mx-auto">DevSecOps extends CI/CD by embedding security at every stage of the pipeline, ensuring trusted and resilient software delivery.</p>
+            <div class="glass p-8 rounded-2xl shadow-xl max-w-4xl mx-auto border border-cyan-700/30">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                    <div class="p-4 rounded-md bg-cyan-900/30">
+                        <h3 class="text-2xl font-bold text-cyan-400 mono">CI</h3>
+                        <p class="font-semibold text-slate-200">Continuous Integration</p>
+                    </div>
+                    <div class="text-2xl text-cyan-700">➔</div>
+                    <div class="p-4 rounded-md bg-cyan-900/30">
+                        <h3 class="text-2xl font-bold text-cyan-400 mono">CD</h3>
+                        <p class="font-semibold text-slate-200">Continuous Delivery</p>
+                    </div>
+                    <div class="text-2xl text-cyan-700">➔</div>
+                    <div class="p-4 rounded-md bg-cyan-900/30">
+                        <h3 class="text-2xl font-bold text-cyan-400 mono">CD</h3>
+                        <p class="font-semibold text-slate-200">Continuous Deployment</p>
+                    </div>
+                </div>
+                <div class="mt-8 text-left space-y-4">
+                    <p><strong class="text-cyan-200">Continuous Integration (CI):</strong> Automatically build, test, and scan every change, catching integration and security issues early.</p>
+                    <p><strong class="text-cyan-200">Continuous Delivery (CD):</strong> Every passing change is ready for release, with security gates and a manual, one-click decision.</p>
+                    <p><strong class="text-cyan-200">Continuous Deployment (CD):</strong> Every passing, secure change is released to production automatically.</p>
+                </div>
+            </div>
+            <div class="mt-10 glass p-6 rounded-xl shadow-lg border border-cyan-700/20">
+                <h3 class="text-xl font-bold text-cyan-300 mb-2">How Security Fits In</h3>
+                <ul class="list-disc list-inside text-slate-200 space-y-1">
+                    <li><strong>Automated Security Scans:</strong> Static (SAST), dynamic (DAST), and dependency checks run on every commit.</li>
+                    <li><strong>Secrets Detection:</strong> Prevent credentials from leaking into code.</li>
+                    <li><strong>Policy as Code:</strong> Enforce security and compliance automatically.</li>
+                    <li><strong>Trusted Delivery:</strong> Only secure, tested code reaches production.</li>
+                </ul>
+            </div>
+            <div class="mt-10 glass p-6 rounded-xl shadow-lg border border-cyan-700/20">
+                <h3 class="text-xl font-bold text-cyan-300 mb-4">Key Tools & Platform Setup</h3>
+                <ul class="list-disc list-inside text-slate-200 space-y-2">
+                    <li><strong>GitHub Actions:</strong> Automates CI/CD workflows—runs tests, builds Docker images, and triggers security scans on every push or PR.</li>
+                    <li><strong>Argo Workflows:</strong> Orchestrates complex CI/CD pipelines as Kubernetes-native workflows, enabling scalable, repeatable automation.</li>
+                    <li><strong>ArgoCD:</strong> GitOps continuous delivery tool for Kubernetes—automatically syncs and deploys application manifests from Git to clusters, ensuring desired state.</li>
+                    <li><strong>Kubefirst:</strong> An open-source platform that bootstraps a secure, production-ready Kubernetes environment with integrated GitOps, Argo tools, and security best practices.</li>
+                    <li><strong>Docker:</strong> Containerizes applications for consistent builds and deployments across environments.</li>
+                    <li><strong>Kubernetes:</strong> Orchestrates and manages containerized workloads, providing scalability, resilience, and self-healing infrastructure.</li>
+                </ul>
+                <div class="mt-4 text-slate-300 text-sm">
+                    <strong>Setup Flow:</strong> Code is pushed to GitHub, triggering GitHub Actions for build, test, and security. Docker images are built and pushed to a registry. Argo Workflows and ArgoCD (bootstrapped by Kubefirst) automate deployment to Kubernetes, with security gates at every stage.
+                </div>
+            </div>
+            <!-- Pipeline Diagram -->
+            <div class="mt-10 flex justify-center">
+                <svg width="600" height="120" viewBox="0 0 600 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="hidden md:block">
+                    <rect x="10" y="40" width="90" height="40" rx="10" fill="#0ea5e9"/>
+                    <text x="55" y="65" text-anchor="middle" fill="#fff" font-size="16" font-family="Fira Mono">GitHub</text>
+                    <rect x="120" y="40" width="110" height="40" rx="10" fill="#06b6d4"/>
+                    <text x="175" y="65" text-anchor="middle" fill="#fff" font-size="16" font-family="Fira Mono">GitHub Actions</text>
+                    <rect x="250" y="40" width="90" height="40" rx="10" fill="#22d3ee"/>
+                    <text x="295" y="65" text-anchor="middle" fill="#0f172a" font-size="16" font-family="Fira Mono">Docker</text>
+                    <rect x="360" y="40" width="90" height="40" rx="10" fill="#38bdf8"/>
+                    <text x="405" y="65" text-anchor="middle" fill="#0f172a" font-size="16" font-family="Fira Mono">ArgoCD</text>
+                    <rect x="470" y="40" width="120" height="40" rx="10" fill="#a7f3d0"/>
+                    <text x="530" y="65" text-anchor="middle" fill="#0f172a" font-size="16" font-family="Fira Mono">Kubernetes</text>
+                    <polygon points="100,60 120,55 120,65" fill="#38bdf8"/>
+                    <polygon points="230,60 250,55 250,65" fill="#38bdf8"/>
+                    <polygon points="340,60 360,55 360,65" fill="#38bdf8"/>
+                    <polygon points="450,60 470,55 470,65" fill="#38bdf8"/>
+                    <circle cx="175" cy="100" r="12" fill="#fbbf24"/>
+                    <text x="175" y="105" text-anchor="middle" fill="#0f172a" font-size="14" font-family="Fira Mono">SAST</text>
+                    <circle cx="295" cy="100" r="12" fill="#fbbf24"/>
+                    <text x="295" y="105" text-anchor="middle" fill="#0f172a" font-size="14" font-family="Fira Mono">DAST</text>
+                </svg>
+            </div>
+            <!-- Example YAMLs -->
+            <div class="mt-10 grid md:grid-cols-2 gap-8">
+                <div class="glass p-6 rounded-xl shadow-lg border border-cyan-700/20">
+                    <h3 class="text-lg font-bold text-cyan-300 mb-2">Sample GitHub Actions Workflow</h3>
+                    <pre class="bg-slate-900 text-xs text-slate-200 rounded p-3 overflow-x-auto"><code>name: CI Pipeline
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Docker
+        uses: docker/setup-buildx-action@v2
+      - name: Build Docker image
+        run: docker build -t ${{'{{'}} github.repository {{'}}'}} .
+      - name: Run SAST
+        run: ./scripts/sast-scan.sh
+      - name: Run Tests
+        run: npm test
+</code></pre>
+                </div>
+                <div class="glass p-6 rounded-xl shadow-lg border border-cyan-700/20">
+                    <h3 class="text-lg font-bold text-cyan-300 mb-2">Sample ArgoCD Application Manifest</h3>
+                    <pre class="bg-slate-900 text-xs text-slate-200 rounded p-3 overflow-x-auto"><code>apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: my-app
+spec:
+  project: default
+  source:
+    repoURL: 'https://github.com/your-org/your-repo'
+    targetRevision: HEAD
+    path: k8s/
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+</code></pre>
+                </div>
+            </div>
+            <!-- Best Practices -->
+            <div class="mt-10 glass p-6 rounded-xl shadow-lg border border-cyan-700/20">
+                <h3 class="text-xl font-bold text-cyan-300 mb-2">DevSecOps Best Practices</h3>
+                <ul class="list-disc list-inside text-slate-200 space-y-1">
+                    <li><strong>Shift Left Security:</strong> Integrate security early in the development lifecycle.</li>
+                    <li><strong>Least Privilege:</strong> Grant only the permissions needed for each process or user.</li>
+                    <li><strong>Automated Rollbacks:</strong> Enable quick recovery from failed or insecure deployments.</li>
+                    <li><strong>Immutable Infrastructure:</strong> Deploy using containers and declarative manifests.</li>
+                    <li><strong>Continuous Monitoring:</strong> Monitor pipeline, infrastructure, and application for threats.</li>
+                </ul>
+            </div>
+            <!-- Metrics & Monitoring -->
+            <div class="mt-10 glass p-6 rounded-xl shadow-lg border border-cyan-700/20">
+                <h3 class="text-xl font-bold text-cyan-300 mb-2">Metrics & Monitoring</h3>
+                <ul class="list-disc list-inside text-slate-200 space-y-1">
+                    <li><strong>Pipeline Health:</strong> Track build/test pass rates, deployment frequency, and lead time.</li>
+                    <li><strong>Security Metrics:</strong> Monitor vulnerabilities found, time to remediate, and secrets exposure.</li>
+                    <li><strong>Observability:</strong> Use tools like Prometheus, Grafana, and ELK for logs, metrics, and alerts.</li>
+                    <li><strong>Incident Response:</strong> Set up alerting and runbooks for rapid response to issues.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 3: Benefits -->
+        <section id="benefits" class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-300">The Benefits: <span class="mono">A Win-Win-Win</span></h2>
+            <p class="text-lg text-center text-slate-400 mb-12 max-w-2xl mx-auto">DevSecOps is a competitive advantage for developers, business, security, and users.</p>
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Developer Experience -->
+                <div>
+                    <h3 class="text-2xl font-bold text-center mb-6 text-cyan-200">Developer Experience</h3>
+                    <div class="space-y-4">
+                        <div class="glass p-4 rounded-lg shadow-md border border-cyan-700/20"><strong>🚫 Eliminates "Integration Hell":</strong> Small, frequent merges are easier to manage.</div>
+                        <div class="glass p-4 rounded-lg shadow-md border border-cyan-700/20"><strong>✅ Immediate Feedback:</strong> Know within minutes if your change broke a test.</div>
+                        <div class="glass p-4 rounded-lg shadow-md border border-cyan-700/20"><strong>♻️ Focus on Coding:</strong> Automate the boring stuff and focus on innovation.</div>
+                        <div class="glass p-4 rounded-lg shadow-md border border-cyan-700/20"><strong>🛡️ Safe to Experiment:</strong> An automated safety net makes it less risky to try new ideas.</div>
+                        <div class="glass p-4 rounded-lg shadow-md border border-cyan-700/20"><strong>🔒 Trusted Delivery:</strong> Security is built-in, so every release is reliable and resilient.</div>
+                    </div>
+                </div>
+                <!-- Business Impact -->
+                <div>
+                    <h3 class="text-2xl font-bold text-center mb-6 text-cyan-200">Business Impact</h3>
+                    <div class="glass p-6 rounded-lg shadow-lg border border-cyan-700/20">
+                        <div class="chart-container" style="position: relative; height:40vh; width:100%; max-width: 600px; margin: auto;">
+                            <canvas id="bugCostChart"></canvas>
+                        </div>
+                        <p class="text-center text-xs text-slate-400 mt-4">Relative cost to fix a bug based on the development stage it's found.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: How It Works -->
+        <section id="how-it-works" class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-300">How It Would Work For Us</h2>
+            <p class="text-lg text-center text-slate-400 mb-12 max-w-2xl mx-auto">A blueprint for our team. Security is integrated at every step. Click each step for details. Start with Continuous Delivery, evolve from there.</p>
+            <div class="glass p-8 rounded-2xl shadow-xl max-w-5xl mx-auto border border-cyan-700/30">
+                <div id="pipeline-steps" class="flex flex-col md:flex-row justify-around items-stretch text-center gap-2"></div>
+                <div id="pipeline-details" class="mt-8 p-6 bg-slate-800/70 rounded-md min-h-[150px] border border-cyan-700/10"></div>
+            </div>
+        </section>
+
+        <!-- Section 5: Concerns -->
+        <section id="concerns" class="mb-24">
+            <h2 class="text-3xl font-bold text-center mb-4 text-cyan-300">Addressing Common Concerns</h2>
+            <p class="text-lg text-center text-slate-400 mb-12 max-w-2xl mx-auto">Change can be daunting. These are valid concerns, but all are hurdles we can overcome together.</p>
+            <div id="concerns-list" class="max-w-3xl mx-auto space-y-4"></div>
+        </section>
+
+        <!-- Section 6: Path Forward -->
+        <section id="path-forward" class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-700 text-white py-20 rounded-2xl shadow-xl mb-12">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl font-bold mb-4 text-cyan-300">Our Path Forward</h2>
+                <p class="text-lg text-slate-300 mb-12 max-w-2xl mx-auto">We suggest a phased approach to learn, adapt, and build a culture of automation—with security as a first-class citizen.</p>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 text-left">
+                    <div class="glass p-6 rounded-lg border border-cyan-700/20">
+                        <h3 class="text-xl font-semibold mb-2 text-cyan-200">1. Pilot Project</h3>
+                        <p class="text-slate-300">Choose one non-critical service to build our first DevSecOps pipeline, including security scans.</p>
+                    </div>
+                    <div class="glass p-6 rounded-lg border border-cyan-700/20">
+                        <h3 class="text-xl font-semibold mb-2 text-cyan-200">2. Define Metrics</h3>
+                        <p class="text-slate-300">Measure success: bug reduction, vulnerabilities found early, time saved, and release frequency.</p>
+                    </div>
+                    <div class="glass p-6 rounded-lg border border-cyan-700/20">
+                        <h3 class="text-xl font-semibold mb-2 text-cyan-200">3. Knowledge Sharing</h3>
+                        <p class="text-slate-300">Run a workshop to get everyone comfortable with the new tools, security checks, and concepts.</p>
+                    </div>
+                    <div class="glass p-6 rounded-lg border border-cyan-700/20">
+                        <h3 class="text-xl font-semibold mb-2 text-cyan-200">4. Iterate & Improve</h3>
+                        <p class="text-slate-300">Expand the practice to other parts of our codebase based on our learnings, always keeping security integrated.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="text-center py-8 text-slate-500">
+            <p>Let's take the first step together.</p>
+            <div class="mt-4">
+                <a href="https://github.com/wonderolabisi?tab=repositories" target="_blank" class="inline-block bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-6 rounded-full transition">See Example Templates on GitHub</a>
+                <p class="mt-2 text-cyan-300">Contact us to start your DevSecOps journey!</p>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Data for the application
+            const pipelineData = [
+                {
+                    title: "1. Code Push",
+                    description: "<span class='mono text-cyan-300'>git push origin feature/xyz</span><br>A developer pushes code to a feature branch in our Git repository. This triggers the automated process."
+                },
+                {
+                    title: "2. CI & Security Pipeline",
+                    description: "<span class='mono text-cyan-300'>CI: Lint, Test, Build, Security Scan</span><br>Code is linted, tested, and scanned for vulnerabilities (SAST, secrets, dependencies). Only secure builds move forward."
+                },
+                {
+                    title: "3. Merge, Stage & Security Gate",
+                    description: "<span class='mono text-cyan-300'>CD: Staging Deploy + Security Gate</span><br>On merge to main, the CD pipeline deploys to Staging. Integration and dynamic security tests (DAST) run in a production-like environment. Security gates must pass."
+                },
+                {
+                    title: "4. Trusted Production Deploy",
+                    description: "<span class='mono text-cyan-300'>CD: Secure Production Deploy</span><br>Only secure, tested code is released to production—either by 1-click approval or automatically if all checks pass."
+                }
+            ];
+
+            const concernsData = [
+                {
+                    question: "It's too complex to set up!",
+                    answer: "Start small. Automate just the testing phase for one project. The initial investment pays for itself by reducing manual work and firefighting."
+                },
+                {
+                    question: "What if the automated deployment fails?",
+                    answer: "That's a good thing! Pipelines are 'fail-fast'. If any step fails, the process stops and alerts the team—much safer than manual processes."
+                },
+                {
+                    question: "We don't have enough tests to automate.",
+                    answer: "Perfect! DevSecOps motivates and frameworks better test and security coverage. The pipeline gives tests and scans a clear purpose and immediate value."
+                }
+            ];
+
+            // --- Interactive Pipeline ---
+            const stepsContainer = document.getElementById('pipeline-steps');
+            const detailsContainer = document.getElementById('pipeline-details');
+            let activeStep = 0;
+
+            function renderPipeline() {
+                stepsContainer.innerHTML = pipelineData.map((step, index) => `
+                    <div class="step-item flex-1 p-4 border border-cyan-700/30 rounded-lg cursor-pointer transition-all duration-200
+                        ${index === activeStep ? 'bg-cyan-900/60 shadow-lg scale-105 text-cyan-200 border-cyan-400' : 'bg-slate-800/60 hover:bg-cyan-800/40 text-slate-300'}
+                    " data-index="${index}">
+                        <div class="step-number w-8 h-8 mx-auto mb-2 rounded-full
+                            ${index === activeStep ? 'bg-cyan-400 text-slate-900' : 'bg-slate-700 text-cyan-300'}
+                            font-bold flex items-center justify-center mono border border-cyan-700/40">${index + 1}</div>
+                        <p class="font-semibold mono">${step.title}</p>
+                    </div>
+                `).join('');
+                detailsContainer.innerHTML = `<div class="text-lg">${pipelineData[activeStep].description}</div>`;
+                document.querySelectorAll('.step-item').forEach(item => {
+                    item.addEventListener('click', (e) => {
+                        activeStep = parseInt(e.currentTarget.dataset.index);
+                        renderPipeline();
+                    });
+                });
+            }
+            renderPipeline();
+
+            // --- Concerns Accordion ---
+            const concernsList = document.getElementById('concerns-list');
+            concernsList.innerHTML = concernsData.map((item, index) => `
+                <div class="concern-item glass rounded-lg shadow-md border border-cyan-700/20">
+                    <header class="flex justify-between items-center p-4 cursor-pointer select-none">
+                        <h4 class="font-semibold text-lg text-cyan-200">${item.question}</h4>
+                        <span class="text-2xl text-cyan-400 toggle-icon">+</span>
+                    </header>
+                    <div class="answer px-4 pb-4 text-slate-200 max-h-0 overflow-hidden transition-all duration-500">
+                        <p>${item.answer}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            document.querySelectorAll('.concern-item header').forEach(header => {
+                header.addEventListener('click', () => {
+                    const item = header.parentElement;
+                    const answer = item.querySelector('.answer');
+                    const icon = header.querySelector('.toggle-icon');
+                    const isOpen = item.classList.toggle('open');
+                    answer.style.maxHeight = isOpen ? answer.scrollHeight + "px" : "0";
+                    icon.textContent = isOpen ? '−' : '+';
+                });
+            });
+
+            // --- Bug Cost Chart ---
+            const ctx = document.getElementById('bugCostChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Development', 'CI/Staging', 'Production'],
+                    datasets: [{
+                        label: 'Relative Cost to Fix Bug',
+                        data: [1, 15, 100],
+                        backgroundColor: [
+                            'rgba(34,211,238,0.7)',
+                            'rgba(59,130,246,0.7)',
+                            'rgba(239,68,68,0.7)',
+                        ],
+                        borderColor: [
+                            'rgba(34,211,238,1)',
+                            'rgba(59,130,246,1)',
+                            'rgba(239,68,68,1)',
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Cost is ~${context.raw}x higher`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Relative Cost Multiplier (x)',
+                                color: '#38bdf8',
+                                font: { weight: 'bold', size: 14 }
+                            },
+                            ticks: { color: '#bae6fd' },
+                            grid: { color: '#334155' }
+                        },
+                        x: {
+                            ticks: { color: '#bae6fd' },
+                            grid: { color: '#334155' }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
